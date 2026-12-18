@@ -5,26 +5,131 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FDS Lab Assignments</title>
   <style>
-    body { max-width: 900px; margin: 40px auto; padding: 0 20px; font-family: Arial, sans-serif; }
-    h1 { margin-bottom: 28px; }
-    li { margin: 12px 0; }
-    a { color: #0969da; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-  </style>
+:root {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --panel: #ffffff;
+  --border: #d8dee4;
+  --text: #24292f;
+  --muted: #57606a;
+  --accent: #0969da;
+  --code-bg: #f6f8fa;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar a { color: var(--text); text-decoration: none; font-weight: 600; }
+.viewer-link { color: var(--accent) !important; font-size: 14px; }
+.page {
+  width: min(980px, calc(100% - 32px));
+  margin: 24px auto 64px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(27,31,36,0.04);
+  padding: 28px 32px 36px;
+}
+h1 { font-size: 28px; margin: 0 0 24px; }
+h3 { font-size: 16px; margin: 22px 0 8px; }
+.cell {
+  position: relative;
+  margin: 0 0 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.cell-header {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.copy-button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  padding: 3px 9px;
+  cursor: pointer;
+  font-size: 12px;
+}
+.copy-button:hover { background: #f3f4f6; }
+.copy-button.copied { color: #1a7f37; border-color: #4ac26b; }
+pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  line-height: 1.55;
+  tab-size: 4;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  white-space: pre;
+}
+.index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.assignment-card {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  text-decoration: none;
+}
+.assignment-card:hover { border-color: #0969da; background: #f0f6ff; }
+@media (max-width: 700px) {
+  .page { width: calc(100% - 16px); margin-top: 8px; padding: 20px 14px; }
+  .index-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 0 12px; }
+}
+</style>
 </head>
 <body>
-  <h1>Fundamentals of Data Science - Lab Assignments</h1>
-  <ol>
-    - <a href="Assignment 1 - Data Collection & Understanding.html">Assignment 1 - Data Collection & Understanding</a>
-    - <a href="Assignment 2 - Missing Values.html">Assignment 2 - Missing Values</a>
-    - <a href="Assignment 3 - Outlier Detection.html">Assignment 3 - Outlier Detection</a>
-    - <a href="Assignment 4 - Transformation & Feature Engineering.html">Assignment 4 - Transformation & Feature Engineering</a>
-    - <a href="Assignment 5 - EDA (Heart Disease).html">Assignment 5 - EDA (Heart Disease)</a>
-    - <a href="Assignment 6 - Simple Linear Regression.html">Assignment 6 - Simple Linear Regression</a>
-    - <a href="Assignment 7 - House Price Prediction (Bengaluru).html">Assignment 7 - House Price Prediction (Bengaluru)</a>
-    - <a href="Assignment 8 - Multiple Linear Regression.html">Assignment 8 - Multiple Linear Regression</a>
-    - <a href="Assignment 9 - KNN (Breast Cancer).html">Assignment 9 - KNN (Breast Cancer)</a>
-    - <a href="Assignment 10 - K-Means (Mall Customers).html">Assignment 10 - K-Means (Mall Customers)</a>
-  </ol>
+  <header class="topbar"><a href="index.html">FDS Lab</a></header>
+  <main class="page">
+    <h1>Fundamentals of Data Science</h1><div class="index-grid"><a class="assignment-card" href="Assignment 1 - Data Collection & Understanding.html">Assignment 1: Data Collection &amp; Understanding</a><a class="assignment-card" href="Assignment 10 - K-Means (Mall Customers).html">Assignment 10: K-Means (Mall Customers)</a><a class="assignment-card" href="Assignment 2 - Missing Values.html">Assignment 2: Missing Values Handling</a><a class="assignment-card" href="Assignment 3 - Outlier Detection.html">Assignment 3: Outlier Detection and Treatment</a><a class="assignment-card" href="Assignment 4 - Transformation & Feature Engineering.html">Assignment 4: Data Transformation &amp; Feature Engineering</a><a class="assignment-card" href="Assignment 5 - EDA (Heart Disease).html">Assignment 5: EDA (Heart Disease)</a><a class="assignment-card" href="Assignment 6 - Simple Linear Regression.html">Assignment 6: Simple Linear Regression</a><a class="assignment-card" href="Assignment 7 - House Price Prediction (Bengaluru).html">Assignment 7: House Price Prediction (Bengaluru)</a><a class="assignment-card" href="Assignment 8 - Multiple Linear Regression.html">Assignment 8: Multiple Linear Regression</a><a class="assignment-card" href="Assignment 9 - KNN (Breast Cancer).html">Assignment 9: KNN (Breast Cancer)</a></div>
+  </main>
+  
+<script>
+document.querySelectorAll('.copy-button').forEach(function(button) {
+  button.addEventListener('click', function() {
+    var code = button.closest('.cell').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(function() {
+      button.textContent = 'Copied';
+      button.classList.add('copied');
+      setTimeout(function() {
+        button.textContent = 'Copy';
+        button.classList.remove('copied');
+      }, 1200);
+    });
+  });
+});
+</script>
+
 </body>
 </html>
